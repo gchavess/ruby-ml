@@ -1,0 +1,9 @@
+{
+  "name": "ruby-ml",
+  "version": "1.0.0",
+  "description": "Anúncios de peças usadas da Ruby Auto Peças no Mercado Livre: montar (fotos + ficha técnica + descrição), enfileirar e publicar pela API oficial. Não inclui lançamento de vendas (fica só com os sócios).",
+  "author": {
+    "name": "Ruby Auto Peças"
+  },
+  "keywords": ["mercado-livre", "anuncio", "ruby-auto-pecas", "ecommerce"]
+}

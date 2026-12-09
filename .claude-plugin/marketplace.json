@@ -1,0 +1,16 @@
+{
+  "name": "ruby-ml-marketplace",
+  "owner": {
+    "name": "Ruby Auto Peças"
+  },
+  "metadata": {
+    "description": "Marketplace privado da Ruby Auto Peças: skills para montar, enfileirar e publicar anúncios de peças usadas no Mercado Livre."
+  },
+  "plugins": [
+    {
+      "name": "ruby-ml",
+      "source": "./",
+      "description": "Montar, enfileirar e publicar anúncios de peças no Mercado Livre pela API oficial (sem navegador)."
+    }
+  ]
+}
