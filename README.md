@@ -30,9 +30,11 @@ só com os sócios, em cada PC deles.
   comando; se `python3` não for reconhecido, usar `python` no lugar.)
 
 ### 2. Instalar o plugin
-Dentro do Claude Code:
+Dentro do Claude Code (precisa ter acesso ao repositório privado no GitHub —
+pedir a um sócio para convidar seu usuário do GitHub em
+github.com/gchavess/ruby-ml/settings/access):
 ```
-/plugin marketplace add <URL-do-repositorio-privado-no-github>
+/plugin marketplace add gchavess/ruby-ml
 /plugin install ruby-ml@ruby-ml-marketplace
 ```
 Isso traz as 4 skills acima. Reiniciar o Claude Code (ou abrir uma sessão nova)
