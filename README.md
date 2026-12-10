@@ -30,9 +30,8 @@ só com os sócios, em cada PC deles.
   comando; se `python3` não for reconhecido, usar `python` no lugar.)
 
 ### 2. Instalar o plugin
-Dentro do Claude Code (precisa ter acesso ao repositório privado no GitHub —
-pedir a um sócio para convidar seu usuário do GitHub em
-github.com/gchavess/ruby-ml/settings/access):
+Repositório público, não precisa de convite nem login no GitHub. Dentro do
+Claude Code:
 ```
 /plugin marketplace add gchavess/ruby-ml
 /plugin install ruby-ml@ruby-ml-marketplace
@@ -71,10 +70,16 @@ skill `anuncio-ml`.
 
 Antes do vendedor fazer o passo 3 (configurar o PC), um sócio precisa:
 
-### A. Convidar no GitHub
-Em [github.com/gchavess/ruby-ml/settings/access](https://github.com/gchavess/ruby-ml/settings/access) →
-"Add people" → usuário do GitHub da pessoa (repositório é privado; sem isso o
-`/plugin marketplace add` do passo 2 falha).
+### A. Cadastrar o nome dela na aba Config (comissão)
+Na planilha `Controle_Ruby_Auto_Pecas_2` → aba **Config** → seção
+"Vendedores (nome usado em "Cadastrado por" e na comissão do passo 4)" →
+acrescentar uma linha: **Nome** (igual ao que vai aparecer em "Cadastrado por"),
+**Comissão %** (o % dela sobre o que vende) e **Ativo** = `VERDADEIRO`. Essa
+seção é criada sozinha (pelas funções do painel) na primeira vez que alguém
+roda `montarAbaVendedores`/`montarPainelPecasML`; se ainda não existir, rodar
+uma delas uma vez pelo Apps Script cria a seção vazia pra você preencher.
+Vendedor que sai: marcar **Ativo** = `FALSO` (não apagar a linha, senão a
+comissão histórica dele some dos relatórios).
 
 ### B. Criar a senha individual dela (USUARIOS)
 1. Gerar uma senha longa e aleatória:
