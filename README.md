@@ -67,6 +67,40 @@ Deve devolver seu nome e papel (`socio` ou `vendedor`). Depois, no Claude Code,
 peça para montar o anúncio de uma peça de teste e acompanhe o passo a passo da
 skill `anuncio-ml`.
 
+## Para o sócio: cadastrar um vendedor novo
+
+Antes do vendedor fazer o passo 3 (configurar o PC), um sócio precisa:
+
+### A. Convidar no GitHub
+Em [github.com/gchavess/ruby-ml/settings/access](https://github.com/gchavess/ruby-ml/settings/access) →
+"Add people" → usuário do GitHub da pessoa (repositório é privado; sem isso o
+`/plugin marketplace add` do passo 2 falha).
+
+### B. Criar a senha individual dela (USUARIOS)
+1. Gerar uma senha longa e aleatória:
+   ```bash
+   python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+   ```
+2. Abrir a planilha `Controle_Ruby_Auto_Pecas_2` → **Extensões → Apps Script** →
+   ⚙️ **Configurações do projeto → Propriedades do script**.
+3. Editar a propriedade `USUARIOS` (criar se não existir) acrescentando a nova
+   pessoa ao JSON, sem apagar as que já estão lá:
+   ```json
+   {"SENHA-JA-EXISTENTE": {"nome": "Fulano", "papel": "socio"},
+    "A-SENHA-QUE-VOCE-GEROU": {"nome": "Nome do vendedor (igual ao que vai na coluna W)", "papel": "vendedor"}}
+   ```
+4. Passar a URL do `/exec` (já implantado, não muda) e essa senha para o
+   vendedor **fora do chat** (WhatsApp, por exemplo) — ele usa no `configurar.py`.
+5. Vendedor que sai da loja: apagar a entrada dele desse JSON (as senhas das
+   outras pessoas continuam valendo).
+
+### C. Compartilhar a planilha "Ruby – Vendedores"
+A planilha fica em
+`docs.google.com/spreadsheets/d/1ejH6epTgZtG1a_uMZhMjm3IxegmZpUk1kkIIJ52IOjg`
+(só peças sem custo/margem + o painel do ML + a lista de vendedores; sincroniza
+sozinha a cada 10 min). **Compartilhar → Restrito → Convidar** o e-mail do
+vendedor → papel **Leitor** (nunca Editor nem Comentarista).
+
 ## O que o vendedor vê e não vê
 - Vê: a skill de anúncio, a planilha "Ruby – Vendedores" (compartilhada como
   Leitor; peças de todos, sem custo/margem) e a própria comissão
